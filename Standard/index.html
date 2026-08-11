@@ -1,0 +1,387 @@
+<!DOCTYPE html>
+<html lang="fr" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <script>
+        (function () {
+            var saved = localStorage.getItem('theme');
+            var prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+            if (saved === 'dark' || (!saved && prefersDark)) {
+                document.documentElement.classList.add('dark');
+            }
+        })();
+    </script>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <!-- SEO -->
+    <title>AutoPerform | Garage Mécanique &amp; Diagnostic au Havre</title>
+    <meta name="description" content="Garage automobile au Havre (76600) : mécanique générale, diagnostic électronique multimarques, révision et vidange. Devis et rendez-vous au 02 35 00 00 00.">
+    <meta name="robots" content="index, follow">
+    <link rel="canonical" href="https://www.autoperform-lehavre.fr/">
+
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="AutoPerform">
+    <meta property="og:locale" content="fr_FR">
+    <meta property="og:title" content="AutoPerform | Garage Mécanique & Diagnostic au Havre">
+    <meta property="og:description" content="Entretien, réparation et diagnostic électronique toutes marques. Garage de proximité au Havre.">
+    <meta property="og:url" content="https://www.autoperform-lehavre.fr/">
+    <meta property="og:image" content="https://www.autoperform-lehavre.fr/og-image.jpg">
+
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="AutoPerform | Garage Mécanique & Diagnostic au Havre">
+    <meta name="twitter:description" content="Entretien, réparation et diagnostic électronique toutes marques au Havre.">
+
+    <!-- Données structurées : commerce local -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "AutoRepair",
+      "name": "AutoPerform",
+      "description": "Garage automobile au Havre : mécanique générale, diagnostic électronique multimarques, révision et vidange.",
+      "url": "https://www.autoperform-lehavre.fr/",
+      "telephone": "+33235000000",
+      "address": {
+        "@type": "PostalAddress",
+        "streetAddress": "145 Rue de l'Aviateur",
+        "addressLocality": "Le Havre",
+        "postalCode": "76600",
+        "addressCountry": "FR"
+      },
+      "openingHoursSpecification": [
+        {
+          "@type": "OpeningHoursSpecification",
+          "dayOfWeek": ["Monday","Tuesday","Wednesday","Thursday","Friday"],
+          "opens": "08:00",
+          "closes": "18:30"
+        },
+        {
+          "@type": "OpeningHoursSpecification",
+          "dayOfWeek": ["Saturday"],
+          "opens": "09:00",
+          "closes": "12:00"
+        }
+      ],
+      "priceRange": "€€"
+    }
+    </script>
+
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <style type="text/tailwindcss">
+        @custom-variant dark (&:where(.dark, .dark *));
+    </style>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap');
+        body { font-family: 'Inter', sans-serif; position: relative; overflow-x: hidden; }
+
+        :root { --accent-rgb: 37, 99, 235; } /* bleu (mode clair) */
+        .dark { --accent-rgb: 249, 115, 22; } /* orange (mode sombre) */
+
+        /* Halos lumineux en fond, pour une sensation plus ouverte / respirante */
+        .glow {
+            position: absolute;
+            border-radius: 999px;
+            filter: blur(90px);
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        /* Carte avec relief au survol */
+        .lift {
+            transition: transform 0.35s ease, border-color 0.35s ease, box-shadow 0.35s ease;
+        }
+        .lift:hover {
+            transform: translateY(-4px);
+            border-color: rgba(var(--accent-rgb), 0.4);
+            box-shadow: 0 20px 40px -20px rgba(var(--accent-rgb), 0.25);
+        }
+
+        /* Médaillon d'icône */
+        .icon-badge {
+            width: 3.25rem;
+            height: 3.25rem;
+            border-radius: 0.9rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: linear-gradient(135deg, rgba(var(--accent-rgb),0.16), rgba(var(--accent-rgb),0.04));
+            border: 1px solid rgba(var(--accent-rgb),0.2);
+        }
+
+        .eyebrow {
+            font-size: 10px;
+            letter-spacing: 0.25em;
+            text-transform: uppercase;
+            color: rgb(var(--accent-rgb));
+            font-weight: 600;
+        }
+
+        /* Transition douce entre les deux thèmes */
+        body, nav, section, footer, .lift, #theme-toggle {
+            transition: background-color 0.35s ease, border-color 0.35s ease, color 0.35s ease;
+        }
+
+        /* Bouton de bascule thème */
+        #theme-toggle {
+            position: relative;
+            width: 2.25rem;
+            height: 2.25rem;
+        }
+        #theme-toggle .icon-sun, #theme-toggle .icon-moon {
+            position: absolute;
+            inset: 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: opacity 0.25s ease, transform 0.25s ease;
+        }
+        .dark #theme-toggle .icon-sun, html:not(.dark) #theme-toggle .icon-moon {
+            opacity: 0;
+            transform: scale(0.5) rotate(-45deg);
+            pointer-events: none;
+        }
+        html:not(.dark) #theme-toggle .icon-sun, .dark #theme-toggle .icon-moon {
+            opacity: 1;
+            transform: scale(1) rotate(0deg);
+        }
+    </style>
+</head>
+<body class="bg-slate-400 text-slate-900 antialiased dark:bg-black dark:text-slate-100">
+
+    <!--
+        ⚙️ À PERSONNALISER AVANT MISE EN LIGNE
+        - Adresse e-mail : "contact@autoperform-lehavre.fr" est un exemple, remplacez-la
+          partout (3 endroits : hero, section Contact, footer) par la vraie adresse.
+        - Nom de domaine : remplacez "autoperform-lehavre.fr" dans les balises SEO du <head>.
+        - Galerie : remplacez les 6 emplacements par de vraies photos (voir commentaire
+          au-dessus de la section #galerie).
+    -->
+
+    <nav class="fixed top-0 w-full bg-white/80 backdrop-blur-md z-50 border-b border-slate-500 dark:bg-black/80 dark:border-slate-800">
+        <div class="max-w-6xl mx-auto px-4 h-16 flex items-center justify-between gap-4">
+            <span class="text-lg font-bold tracking-tight text-slate-900 dark:text-slate-100 flex-shrink-0">Auto<span class="text-blue-600 dark:text-orange-500">Perform</span></span>
+            <div class="hidden sm:flex items-center gap-6 text-xs font-medium text-slate-500 dark:text-slate-400">
+                <a href="#services" class="hover:text-slate-900 dark:hover:text-slate-100 transition-colors">Services</a>
+                <a href="#galerie" class="hover:text-slate-900 dark:hover:text-slate-100 transition-colors">Atelier</a>
+                <a href="#contact" class="hover:text-slate-900 dark:hover:text-slate-100 transition-colors">Contact</a>
+            </div>
+            <div class="flex items-center gap-1 flex-shrink-0">
+                <button id="theme-toggle" onclick="toggleTheme()" aria-label="Basculer entre le mode clair et le mode sombre" class="inline-flex items-center justify-center rounded-full text-slate-500 dark:text-slate-400 hover:text-blue-600 hover:bg-blue-50 dark:hover:text-orange-500 dark:hover:bg-orange-500/10 transition-all">
+                    <span class="icon-sun"><i data-lucide="sun" class="w-4 h-4"></i></span>
+                    <span class="icon-moon"><i data-lucide="moon" class="w-4 h-4"></i></span>
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <section class="relative pt-40 pb-28 px-4 max-w-5xl mx-auto text-center space-y-8 overflow-hidden">
+        <div class="glow w-[600px] h-[600px] bg-blue-600/20 dark:bg-orange-600/20 -top-64 left-1/2 -translate-x-1/2"></div>
+
+        <div class="relative z-10 space-y-8">
+            <span class="inline-flex items-center gap-2 eyebrow bg-blue-600/10 border border-slate-500/20 dark:bg-orange-500/10 dark:border-orange-500/20 px-4 py-2 rounded-full">
+                <i data-lucide="map-pin" class="w-3 h-3"></i> Garage indépendant · Le Havre
+            </span>
+            <h1 class="text-4xl sm:text-6xl md:text-7xl font-extrabold tracking-tight text-slate-900 dark:text-slate-100 leading-[1.05]">
+                Mécanique auto <span class="text-blue-600 dark:text-orange-500">au Havre</span> :<br class="hidden sm:block"> la confiance avant tout.
+            </h1>
+            <p class="text-slate-500 dark:text-slate-400 max-w-xl mx-auto text-base sm:text-lg font-light leading-relaxed">
+                Entretien, réparation et diagnostic électronique toutes marques. Un garage de proximité avec une expertise technique garantie.
+            </p>
+            <div class="pt-4 flex flex-wrap items-center justify-center gap-3">
+                <a href="tel:0235000000" class="inline-flex items-center justify-center gap-2 bg-blue-600 text-slate-100 px-8 py-4 rounded-xl font-bold text-sm hover:bg-blue-500 transition-all shadow-lg shadow-blue-600/20 border-[3px] border-slate-500 dark:bg-orange-500 dark:text-black dark:hover:bg-orange-400 dark:shadow-orange-500/20 dark:border-slate-700">
+                    <i data-lucide="phone-call" class="w-4 h-4"></i> Prendre RDV : 02 35 00 00 00
+                </a>
+                <a href="mailto:contact@autoperform-lehavre.fr" class="inline-flex items-center justify-center gap-2 bg-slate-300 border-[3px] border-slate-500 text-slate-900 px-8 py-4 rounded-xl font-bold text-sm hover:bg-slate-500 dark:bg-slate-900 dark:border-slate-700 dark:text-slate-100 dark:hover:bg-slate-800 transition-all">
+                    <i data-lucide="mail" class="w-4 h-4"></i> Nous écrire
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <section id="services" class="relative py-24 border-t border-slate-500 dark:border-slate-800 px-4 overflow-hidden">
+        <div class="glow w-[500px] h-[500px] bg-blue-600/10 dark:bg-orange-600/10 top-0 right-0"></div>
+        <div class="relative z-10 max-w-6xl mx-auto">
+            <div class="text-center mb-14 space-y-3">
+                <p class="eyebrow">Nos prestations</p>
+                <h2 class="text-2xl sm:text-3xl font-bold text-slate-900 dark:text-slate-100">Un service complet, sous le même toit</h2>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                <div class="lift p-8 bg-slate-300 border-[3px] border-slate-500 shadow-sm rounded-2xl dark:bg-slate-900/60 dark:border-slate-800">
+                    <div class="icon-badge mb-5">
+                        <i data-lucide="wrench" class="w-6 h-6 text-blue-600 dark:text-orange-500"></i>
+                    </div>
+                    <h3 class="font-semibold text-slate-900 dark:text-slate-100 mb-2">Mécanique Générale</h3>
+                    <p class="text-slate-500 dark:text-slate-400 text-xs leading-relaxed">Réparations fiables : freinage, suspension, embrayage et distribution.</p>
+                </div>
+                <div class="lift p-8 bg-slate-300 border-[3px] border-slate-500 shadow-sm rounded-2xl dark:bg-slate-900/60 dark:border-slate-800">
+                    <div class="icon-badge mb-5">
+                        <i data-lucide="cpu" class="w-6 h-6 text-blue-600 dark:text-orange-500"></i>
+                    </div>
+                    <h3 class="font-semibold text-slate-900 dark:text-slate-100 mb-2">Diagnostic Élec</h3>
+                    <p class="text-slate-500 dark:text-slate-400 text-xs leading-relaxed">Identification précise des pannes via valise de diagnostic multimarques.</p>
+                </div>
+                <div class="lift p-8 bg-slate-300 border-[3px] border-slate-500 shadow-sm rounded-2xl dark:bg-slate-900/60 dark:border-slate-800">
+                    <div class="icon-badge mb-5">
+                        <i data-lucide="droplet" class="w-6 h-6 text-blue-600 dark:text-orange-500"></i>
+                    </div>
+                    <h3 class="font-semibold text-slate-900 dark:text-slate-100 mb-2">Révision &amp; Vidange</h3>
+                    <p class="text-slate-500 dark:text-slate-400 text-xs leading-relaxed">Entretien complet préservant la garantie constructeur de votre véhicule.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="py-24 bg-slate-300 text-slate-900 px-4 border-y border-slate-500 dark:bg-black dark:text-slate-100 dark:border-slate-800">
+    <div class="max-w-6xl mx-auto text-center">
+        <p class="eyebrow mb-3">Notre engagement</p>
+        <h2 class="text-2xl sm:text-3xl font-bold mb-16">Pourquoi nous faire confiance ?</h2>
+        <div class="grid md:grid-cols-3 gap-10">
+            <div class="space-y-3">
+                <div class="icon-badge mx-auto">
+                    <i data-lucide="shield-check" class="text-blue-600 dark:text-orange-500"></i>
+                </div>
+                <h4 class="font-bold">Garantie Qualité</h4>
+                <p class="text-sm text-slate-500 dark:text-slate-400 max-w-[220px] mx-auto leading-relaxed">Un travail soigné et des produits sélectionnés avec rigueur.</p>
+            </div>
+            <div class="space-y-3">
+                <div class="icon-badge mx-auto">
+                    <i data-lucide="clock" class="text-blue-600 dark:text-orange-500"></i>
+                </div>
+                <h4 class="font-bold">Rapidité</h4>
+                <p class="text-sm text-slate-500 dark:text-slate-400 max-w-[220px] mx-auto leading-relaxed">Nous respectons vos contraintes et vos délais.</p>
+            </div>
+            <div class="space-y-3">
+                <div class="icon-badge mx-auto">
+                    <i data-lucide="map-pin" class="text-blue-600 dark:text-orange-500"></i>
+                </div>
+                <h4 class="font-bold">Proximité</h4>
+                <p class="text-sm text-slate-500 dark:text-slate-400 max-w-[220px] mx-auto leading-relaxed">Votre commerce de confiance, en plein cœur de ville.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+    <!--
+        ⚙️ CONFIGURATION GALERIE
+        Chaque bloc ci-dessous est un emplacement pour une photo (atelier1.jpg à atelier6.jpg).
+        Remplacez le fond par une vraie image, par exemple :
+        style="background-image:url('images/atelier1.jpg'); background-size:cover; background-position:center;"
+    -->
+    <section id="galerie" class="py-24 max-w-6xl mx-auto px-4 space-y-12">
+        <div class="text-center space-y-3">
+            <p class="eyebrow">Galerie</p>
+            <h2 class="text-2xl sm:text-3xl font-bold text-slate-900 dark:text-slate-100">Notre atelier en images</h2>
+            <p class="text-slate-500 dark:text-slate-400 text-xs">Cliquez sur une photo pour l'agrandir</p>
+        </div>
+        <div class="grid grid-cols-2 md:grid-cols-3 gap-5">
+            <div onclick="openLightbox('atelier1.jpg', 'Poste de travail')" class="lift group aspect-video bg-slate-300 border-[3px] border-slate-500 shadow-sm rounded-2xl cursor-pointer dark:bg-slate-900/60 dark:border-slate-800 relative overflow-hidden flex items-end p-4">
+                <span class="text-[10px] uppercase tracking-widest text-slate-500 dark:text-slate-400 group-hover:text-blue-600 dark:group-hover:text-orange-500 transition-colors relative z-10">Poste de travail</span>
+            </div>
+            <div onclick="openLightbox('atelier2.jpg', 'Diagnostic valise')" class="lift group aspect-video bg-slate-300 border-[3px] border-slate-500 shadow-sm rounded-2xl cursor-pointer dark:bg-slate-900/60 dark:border-slate-800 relative overflow-hidden flex items-end p-4">
+                <span class="text-[10px] uppercase tracking-widest text-slate-500 dark:text-slate-400 group-hover:text-blue-600 dark:group-hover:text-orange-500 transition-colors relative z-10">Diagnostic valise</span>
+            </div>
+            <div onclick="openLightbox('atelier3.jpg', 'Révision')" class="lift group aspect-video bg-slate-300 border-[3px] border-slate-500 shadow-sm rounded-2xl cursor-pointer dark:bg-slate-900/60 dark:border-slate-800 relative overflow-hidden flex items-end p-4">
+                <span class="text-[10px] uppercase tracking-widest text-slate-500 dark:text-slate-400 group-hover:text-blue-600 dark:group-hover:text-orange-500 transition-colors relative z-10">Révision</span>
+            </div>
+            <div onclick="openLightbox('atelier4.jpg', 'Pont élévateur')" class="lift group aspect-video bg-slate-300 border-[3px] border-slate-500 shadow-sm rounded-2xl cursor-pointer dark:bg-slate-900/60 dark:border-slate-800 relative overflow-hidden flex items-end p-4">
+                <span class="text-[10px] uppercase tracking-widest text-slate-500 dark:text-slate-400 group-hover:text-blue-600 dark:group-hover:text-orange-500 transition-colors relative z-10">Pont élévateur</span>
+            </div>
+            <div onclick="openLightbox('atelier5.jpg', 'Vidange')" class="lift group aspect-video bg-slate-300 border-[3px] border-slate-500 shadow-sm rounded-2xl cursor-pointer dark:bg-slate-900/60 dark:border-slate-800 relative overflow-hidden flex items-end p-4">
+                <span class="text-[10px] uppercase tracking-widest text-slate-500 dark:text-slate-400 group-hover:text-blue-600 dark:group-hover:text-orange-500 transition-colors relative z-10">Vidange</span>
+            </div>
+            <div onclick="openLightbox('atelier6.jpg', 'Accueil client')" class="lift group aspect-video bg-slate-300 border-[3px] border-slate-500 shadow-sm rounded-2xl cursor-pointer dark:bg-slate-900/60 dark:border-slate-800 relative overflow-hidden flex items-end p-4">
+                <span class="text-[10px] uppercase tracking-widest text-slate-500 dark:text-slate-400 group-hover:text-blue-600 dark:group-hover:text-orange-500 transition-colors relative z-10">Accueil client</span>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact & Localisation -->
+    <section id="contact" class="py-24 max-w-6xl mx-auto px-4">
+        <div class="text-center mb-14 space-y-3">
+            <p class="eyebrow">Contact</p>
+            <h2 class="text-2xl sm:text-3xl font-bold text-slate-900 dark:text-slate-100">Nous trouver</h2>
+            <p class="text-slate-500 dark:text-slate-400 text-xs">145 Rue de l'Aviateur, 76600 Le Havre</p>
+        </div>
+
+        <div class="grid md:grid-cols-[1fr_300px] gap-5">
+            <div class="rounded-2xl overflow-hidden border-[3px] border-slate-500 dark:border-slate-800 relative">
+                <a href="https://www.google.com/maps/search/?api=1&query=145+Rue+de+l%27Aviateur+76600+Le+Havre" target="_blank" rel="noopener" class="absolute top-3 left-3 z-10 bg-slate-300/90 border-[3px] border-slate-500 text-slate-900 text-xs font-medium px-3 py-2 rounded-lg flex items-center gap-2 hover:bg-slate-500 dark:bg-slate-900/90 dark:border-slate-700 dark:text-slate-100 dark:hover:bg-slate-800 transition">
+                    Ouvrir dans Maps
+                    <i data-lucide="external-link" class="w-3.5 h-3.5"></i>
+                </a>
+                <iframe
+                    title="Localisation AutoPerform"
+                    class="w-full aspect-[4/3] md:aspect-auto md:h-full"
+                    style="border:0; min-height:280px;"
+                    loading="lazy"
+                    allowfullscreen
+                    src="https://www.google.com/maps?q=145+Rue+de+l%27Aviateur,+76600+Le+Havre&output=embed">
+                </iframe>
+            </div>
+
+            <div class="bg-slate-300 border-[3px] border-slate-500 shadow-sm rounded-2xl p-7 flex flex-col gap-5 dark:bg-slate-900/60 dark:border-slate-800">
+                <div>
+                    <p class="text-[10px] uppercase tracking-widest text-slate-500 dark:text-slate-400 mb-2">Adresse</p>
+                    <p class="text-sm text-slate-600 dark:text-slate-300">145 Rue de l'Aviateur<br>76600 Le Havre</p>
+                </div>
+                <div>
+                    <p class="text-[10px] uppercase tracking-widest text-slate-500 dark:text-slate-400 mb-2">Horaires</p>
+                    <p class="text-sm text-slate-600 dark:text-slate-300">Lun-Ven : 8h-12h / 14h-18h30<br>Sam : 9h-12h</p>
+                </div>
+                <div class="mt-auto flex flex-col gap-2">
+                    <a href="tel:0235000000" class="inline-flex items-center justify-center gap-2 bg-blue-600 text-slate-100 px-4 py-3 rounded-lg font-bold text-xs hover:bg-blue-500 transition-all dark:bg-orange-500 dark:text-black dark:hover:bg-orange-400">
+                        <i data-lucide="phone-call" class="w-4 h-4"></i> 02 35 00 00 00
+                    </a>
+                    <a href="mailto:contact@autoperform-lehavre.fr" class="inline-flex items-center justify-center gap-2 bg-slate-300 border-[3px] border-slate-500 text-slate-900 px-4 py-3 rounded-lg font-bold text-xs hover:bg-slate-500 dark:bg-slate-900 dark:border-slate-700 dark:text-slate-100 dark:hover:bg-slate-800 transition-all">
+                        <i data-lucide="mail" class="w-4 h-4"></i> Nous écrire
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer class="py-20 border-t border-slate-500 bg-slate-400 px-4 dark:bg-black dark:border-slate-800">
+        <div class="max-w-6xl mx-auto grid grid-cols-1 md:grid-cols-4 gap-12">
+            <div class="col-span-1 md:col-span-2">
+                <p class="text-slate-900 dark:text-slate-100 font-bold tracking-tight text-lg mb-4">AutoPerform Le Havre</p>
+                <p class="text-slate-500 dark:text-slate-400 text-xs leading-relaxed max-w-xs">
+                    Garagistes passionnés depuis plus de 10 ans, nous mettons notre expertise au service de la sécurité de votre véhicule. 
+                    Qualité, transparence et respect des délais sont nos engagements quotidiens.
+                </p>
+            </div>
+            <div>
+                <h4 class="font-semibold text-slate-900 dark:text-slate-100 text-xs uppercase mb-4">Contact</h4>
+                <p class="text-slate-500 dark:text-slate-400 text-xs">145 Rue de l'Aviateur<br>76600 Le Havre</p>
+                <p class="text-blue-600 dark:text-orange-500 text-xs mt-2 font-bold">02 35 00 00 00</p>
+                <a href="mailto:contact@autoperform-lehavre.fr" class="text-slate-500 dark:text-slate-400 text-xs mt-1 block hover:text-slate-900 dark:hover:text-slate-100 transition-colors">contact@autoperform-lehavre.fr</a>
+            </div>
+            <div>
+                <h4 class="font-semibold text-slate-900 dark:text-slate-100 text-xs uppercase mb-4">Horaires</h4>
+                <p class="text-slate-500 dark:text-slate-400 text-xs">Lun-Ven : 8h-12h / 14h-18h30<br>Sam : 9h-12h</p>
+            </div>
+        </div>
+        <div class="max-w-6xl mx-auto mt-14 pt-8 border-t border-slate-500 dark:border-slate-800 text-slate-500 dark:text-slate-400 text-[10px] text-center md:text-left">
+            © 2026 AutoPerform - Garage automobile certifié.
+        </div>
+    </footer>
+
+    <div id="lightbox" class="fixed inset-0 z-[100] hidden items-center justify-center p-6 bg-black/80 backdrop-blur-md" onclick="closeLightbox()">
+        <img id="lightbox-img" src="" class="max-w-4xl w-full rounded-2xl shadow-2xl border-[3px] border-slate-500 dark:border-slate-700">
+    </div>
+
+    <script>
+        lucide.createIcons();
+        function openLightbox(src, title) {
+            document.getElementById('lightbox-img').src = src;
+            document.getElementById('lightbox').classList.replace('hidden', 'flex');
+        }
+        function closeLightbox() { document.getElementById('lightbox').classList.replace('flex', 'hidden'); }
+
+        // Bascule mode clair / mode sombre
+        function toggleTheme() {
+            var isDark = document.documentElement.classList.toggle('dark');
+            localStorage.setItem('theme', isDark ? 'dark' : 'light');
+        }
+    </script>
+</body>
+</html>
